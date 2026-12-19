@@ -41,6 +41,7 @@ namespace Day {
 	private: System::ComponentModel::IContainer^ components;
 	protected:
 	private: System::Windows::Forms::Timer^ timer1;
+	private: System::Windows::Forms::Timer^ timer2;
 
 	private:
 		/// <summary>
@@ -58,6 +59,7 @@ namespace Day {
 		{
 			this->components = (gcnew System::ComponentModel::Container());
 			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
+			this->timer2 = (gcnew System::Windows::Forms::Timer(this->components));
 			this->SuspendLayout();
 			// 
 			// timer1
@@ -65,6 +67,12 @@ namespace Day {
 			this->timer1->Enabled = true;
 			this->timer1->Interval = 30;
 			this->timer1->Tick += gcnew System::EventHandler(this, &Form_Escenario::timer1_Tick);
+			// 
+			// timer2
+			// 
+			this->timer2->Enabled = true;
+			this->timer2->Interval = 1000;
+			this->timer2->Tick += gcnew System::EventHandler(this, &Form_Escenario::timer2_Tick);
 			// 
 			// Form_Escenario
 			// 
@@ -147,5 +155,19 @@ namespace Day {
 	{
 		juego->dibujar(e->Graphics);
 	}
+private: System::Void timer2_Tick(System::Object^ sender, System::EventArgs^ e) 
+{
+	juego->bajar_tiempo();
+
+	if (juego->perdio())
+	{
+		timer1->Stop();
+		timer2->Stop();
+		this->Invalidate();
+		this->Update();
+		MessageBox::Show("Se acabo el tiempo... la carta no llegó.");
+		this->Close();
+	}
+}
 };
 }

@@ -17,6 +17,7 @@ private:
 	Bitmap^ sprite_corazon;
 	Bitmap^ sprite_buzon;
 	Random^ azar;
+	System::Drawing::Font^ fuente;
 
 	int ancho_ventana, alto_ventana;
 	int total_corazones;
@@ -29,6 +30,7 @@ public:
 
 	void crear_corazones();
 	void dibujar(Graphics^ graphics);
+	void dibujar_interfaz(Graphics^ graphics);
 	void mover();
 	Direccion direccion_mayumi();
 	void cambiar_direccion_mayumi(Direccion direccion);
@@ -52,6 +54,7 @@ Controladora::Controladora(int ancho_ventana, int alto_ventana)
 	buzon = gcnew Buzon(ancho_ventana - 140, alto_ventana / 2 - 30, sprite_buzon);
 	corazones = gcnew List<Corazon^>();
 	azar = gcnew Random();
+	fuente = gcnew System::Drawing::Font("Consolas", 16, FontStyle::Bold);
 	
 	total_corazones = 10;
 	llevando = 0;
@@ -66,6 +69,7 @@ Controladora::~Controladora()
 	delete sprite_mayumi;
 	delete sprite_corazon;
 	delete sprite_buzon;
+	delete fuente;
 }
 
 void Controladora::crear_corazones()
@@ -121,6 +125,42 @@ void Controladora::dibujar(Graphics^ graphics)
 	}
 
 	mayumi->dibujar(graphics);
+
+	dibujar_interfaz(graphics);
+}
+
+void Controladora::dibujar_interfaz(Graphics^ graphics)
+{
+	SolidBrush^ panel = gcnew SolidBrush(Color::FromArgb(150, 10, 12, 30));
+	SolidBrush^ sombra = gcnew SolidBrush(Color::Black);
+	SolidBrush^ texto = gcnew SolidBrush(Color::White);
+	Color color_tiempo = Color::White;
+
+	if (tiempo <= 10)
+	{
+		color_tiempo = Color::FromArgb(255, 110, 120);
+	}
+
+	SolidBrush^ texto_tiempo = gcnew SolidBrush(color_tiempo);
+
+	graphics->FillRectangle(panel, 10, 10, 300, 70);
+
+	graphics->DrawString(String::Format("Tiempo: {0}", tiempo), fuente, sombra, 22.0f, 17.0f);
+	graphics->DrawString(String::Format("Tiempo: {0}", tiempo), fuente, texto_tiempo, 20.0f, 15.0f);
+
+	graphics->DrawString(String::Format("Corazones: {0}/{1}", entregados, total_corazones), fuente, sombra, 22.0f, 47.0f);
+	graphics->DrawString(String::Format("Corazones: {0}/{1}", entregados, total_corazones), fuente, texto, 20.0f, 45.0f);
+
+	if (llevando > 0)
+	{
+		graphics->DrawString(String::Format("Llevas {0}: Ve al buzon", llevando), fuente, sombra, 22.0f, 87.0f);
+		graphics->DrawString(String::Format("LLevas {0}: Ve al buzon", llevando), fuente, texto, 20.0f, 85.0f);
+	}
+
+	delete panel;
+	delete sombra;
+	delete texto;
+	delete texto_tiempo;
 }
 
 void Controladora::cambiar_direccion_mayumi(Direccion direccion)
