@@ -23,6 +23,7 @@ namespace Day {
 			//TODO: agregar código de constructor aquí
 			//
 
+			this->DoubleBuffered = true;
 			juego = gcnew Controladora(this->ClientSize.Width, this->ClientSize.Height);
 		}
 

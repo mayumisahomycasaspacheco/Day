@@ -18,9 +18,6 @@ public:
 	void dibujar_sprite_corazon(Graphics^ graphics);
 	void animar();
 
-	void dibujar_sprite_corazon(Graphics^ graphics);
-	void animar();
-
 	Rectangle area_colision();
 };
 
