@@ -41,3 +41,35 @@ Corazon::~Corazon()
 {
 	//Destructor vacio
 }
+
+void Corazon::dibujar_sprite_corazon(Graphics^ graphics)
+{
+	Rectangle origen = Rectangle(columna * ancho, 0, ancho, alto);
+	Rectangle destino = Rectangle(x, y, ancho * escala, alto * escala);
+
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+
+	graphics->DrawImage(sprite_corazon, destino, origen, GraphicsUnit::Pixel);
+}
+
+void Corazon::animar()
+{
+	contador = contador + 1;
+
+	if (contador >= 12)
+	{
+		contador = 0;
+		columna = columna + 1;
+
+		if (columna > 1)
+		{
+			columna = 0;
+		}
+	}
+}
+
+Rectangle Corazon::area_colision()
+{
+	return Rectangle(x, y, ancho * escala, alto * escala);
+}
