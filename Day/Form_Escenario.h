@@ -83,6 +83,20 @@ namespace Day {
 	private: System::Void timer1_Tick(System::Object^ sender, System::EventArgs^ e) 
 	{
 		juego->mover();
+		juego->recoger_corazones();
+		juego->entregar_corazones();
+
+		if (juego->gano())
+		{
+			timer1->Stop();
+			this->Invalidate();
+			this->Update();
+
+			MessageBox::Show("Entregaste todo tu amor");
+			this->Close();
+			return;
+		}
+
 		this->Invalidate();
 	}
 	private: System::Void Form_Escenario_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 

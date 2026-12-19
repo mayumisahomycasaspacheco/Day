@@ -20,6 +20,9 @@ private:
 
 	int ancho_ventana, alto_ventana;
 	int total_corazones;
+	int llevando;
+	int entregados;
+	int tiempo;
 public:
 	Controladora(int ancho_ventana, int alto_ventana);
 	~Controladora();
@@ -29,6 +32,11 @@ public:
 	void mover();
 	Direccion direccion_mayumi();
 	void cambiar_direccion_mayumi(Direccion direccion);
+	void recoger_corazones();
+	void entregar_corazones();
+	void bajar_tiempo();
+	bool gano();
+	bool perdio();
 };
 
 Controladora::Controladora(int ancho_ventana, int alto_ventana)
@@ -44,7 +52,11 @@ Controladora::Controladora(int ancho_ventana, int alto_ventana)
 	buzon = gcnew Buzon(ancho_ventana - 140, alto_ventana / 2 - 30, sprite_buzon);
 	corazones = gcnew List<Corazon^>();
 	azar = gcnew Random();
+	
 	total_corazones = 10;
+	llevando = 0;
+	entregados = 0;
+	tiempo = 45;
 
 	crear_corazones();
 }
@@ -74,6 +86,22 @@ void Controladora::crear_corazones()
 			area = Rectangle(x, y, sprite_corazon->Width / 2 * 3, sprite_corazon->Height * 3);
 
 			valido = true;
+
+			if (area.IntersectsWith(buzon->area_entrega()) || area.IntersectsWith(zona_inicio))
+			{
+				valido = false;
+			}
+
+			for (int j = 0; j < corazones->Count && valido; j++)
+			{
+				Rectangle otro = corazones[j]->area_colision();
+				otro.Inflate(50, 50);
+
+				if (area.IntersectsWith(otro))
+				{
+					valido = false;
+				}
+			}
 		}
 
 		corazones->Add(gcnew Corazon(x, y, sprite_corazon));
@@ -113,4 +141,43 @@ void Controladora::mover()
 	{
 		corazones[i]->animar();
 	}
+}
+
+void Controladora::recoger_corazones()
+{
+	for (int i = corazones->Count - 1; i >= 0; i--)
+	{
+		if (mayumi->area_captura().IntersectsWith(corazones[i]->area_colision()))
+		{
+			llevando = llevando + 1;
+			corazones->RemoveAt(i);
+		}
+	}
+}
+
+void Controladora::entregar_corazones()
+{
+	if (llevando > 0 && mayumi->area_captura().IntersectsWith(buzon->area_entrega()))
+	{
+		entregados = entregados + llevando;
+		llevando = 0;
+	}
+}
+
+void Controladora::bajar_tiempo()
+{
+	if (tiempo > 0)
+	{
+		tiempo = tiempo - 1;
+	}
+}
+
+bool Controladora::gano()
+{
+	return entregados >= total_corazones;
+}
+
+bool Controladora::perdio()
+{
+	return tiempo <= 0 && !gano();
 }
