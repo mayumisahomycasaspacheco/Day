@@ -1,6 +1,7 @@
 #pragma once
 #include "Mayumi.h"
 #include "Corazon.h"
+#include "Buzon.h"
 
 using namespace System;
 using namespace System::Drawing;
@@ -10,9 +11,11 @@ ref class Controladora
 {
 private:
 	Mayumi^ mayumi;
+	Buzon^ buzon;
 	List<Corazon^>^ corazones;
 	Bitmap^ sprite_mayumi;
 	Bitmap^ sprite_corazon;
+	Bitmap^ sprite_buzon;
 	Random^ azar;
 
 	int ancho_ventana, alto_ventana;
@@ -35,7 +38,10 @@ Controladora::Controladora(int ancho_ventana, int alto_ventana)
 
 	sprite_mayumi = gcnew Bitmap("sprites/Sprite-0001.png");
 	sprite_corazon = gcnew Bitmap("sprites/Sprite-0002.png");
+	sprite_buzon = gcnew Bitmap("sprites/Sprite-0003.png");
+	
 	mayumi = gcnew Mayumi(ancho_ventana, alto_ventana, sprite_mayumi);
+	buzon = gcnew Buzon(ancho_ventana - 140, alto_ventana / 2 - 30, sprite_buzon);
 	corazones = gcnew List<Corazon^>();
 	azar = gcnew Random();
 	total_corazones = 10;
@@ -47,6 +53,7 @@ Controladora::~Controladora()
 {
 	delete sprite_mayumi;
 	delete sprite_corazon;
+	delete sprite_buzon;
 }
 
 void Controladora::crear_corazones()
@@ -77,6 +84,8 @@ void Controladora::dibujar(Graphics^ graphics)
 {
 	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
 	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+
+	buzon->dibujar_sprite_buzon(graphics);
 
 	for (int i = 0; i < corazones->Count; i++)
 	{
