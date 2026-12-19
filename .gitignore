@@ -1,0 +1,73 @@
+# Compilados / objetos
+*.o
+*.obj
+*.lo
+*.slo
+*.gch
+*.pch
+
+# Librer?as
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# Ejecutables
+*.exe
+*.out
+*.app
+a.out
+
+# Debug y s?mbolos
+*.pdb
+*.ilk
+*.dSYM/
+*.su
+*.idb
+
+# Carpetas de build
+build/
+Build/
+bin/
+obj/
+out/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+_deps/
+compile_commands.json
+install_manifest.txt
+
+# Visual Studio
+.vs/
+*.sln.docstates
+*.user
+*.suo
+*.vcxproj.user
+x64/
+x86/
+Debug/
+Release/
+
+# Otros IDEs / editores
+.vscode/
+.idea/
+*.swp
+*~
+.clangd/
+.cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs y secretos
+*.log
+.env
