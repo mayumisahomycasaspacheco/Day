@@ -24,6 +24,9 @@
     <ClInclude Include="Direccion.h">
       <Filter>Archivos de origen</Filter>
     </ClInclude>
+    <ClInclude Include="Controladora.h">
+      <Filter>Archivos de origen</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Form_Escenario.cpp">

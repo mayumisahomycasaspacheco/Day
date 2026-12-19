@@ -131,6 +131,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Controladora.h" />
     <ClInclude Include="Direccion.h" />
     <ClInclude Include="Form_Escenario.h">
       <FileType>CppForm</FileType>

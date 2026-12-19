@@ -1,4 +1,5 @@
 #pragma once
+#include "Controladora.h"
 
 namespace Day {
 
@@ -21,6 +22,8 @@ namespace Day {
 			//
 			//TODO: agregar código de constructor aquí
 			//
+
+			juego = gcnew Controladora(this->ClientSize.Width, this->ClientSize.Height);
 		}
 
 	protected:
@@ -34,12 +37,16 @@ namespace Day {
 				delete components;
 			}
 		}
+	private: System::ComponentModel::IContainer^ components;
+	protected:
+	private: System::Windows::Forms::Timer^ timer1;
 
 	private:
 		/// <summary>
 		/// Variable del diseñador necesaria.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+
+		Controladora^ juego;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -48,7 +55,15 @@ namespace Day {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			this->components = (gcnew System::ComponentModel::Container());
+			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
 			this->SuspendLayout();
+			// 
+			// timer1
+			// 
+			this->timer1->Enabled = true;
+			this->timer1->Interval = 30;
+			this->timer1->Tick += gcnew System::EventHandler(this, &Form_Escenario::timer1_Tick);
 			// 
 			// Form_Escenario
 			// 
@@ -57,9 +72,65 @@ namespace Day {
 			this->ClientSize = System::Drawing::Size(992, 664);
 			this->Name = L"Form_Escenario";
 			this->Text = L"Form_Escenario";
+			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &Form_Escenario::Form_Escenario_Paint);
+			this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &Form_Escenario::Form_Escenario_KeyDown);
+			this->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &Form_Escenario::Form_Escenario_KeyUp);
 			this->ResumeLayout(false);
 
 		}
 #pragma endregion
-	};
+	private: System::Void timer1_Tick(System::Object^ sender, System::EventArgs^ e) 
+	{
+		juego->mover();
+		this->Invalidate();
+	}
+	private: System::Void Form_Escenario_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 
+	{
+		if (e->KeyCode == Keys::Left || e->KeyCode == Keys::A)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Izquierda);
+		}
+
+		if (e->KeyCode == Keys::Right || e->KeyCode == Keys::D)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Derecha);
+		}
+
+		if (e->KeyCode == Keys::Up || e->KeyCode == Keys::W)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Arriba);
+		}
+
+		if (e->KeyCode == Keys::Down || e->KeyCode == Keys::S)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Abajo);
+		}
+	}
+	private: System::Void Form_Escenario_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 
+	{
+		if ((e->KeyCode == Keys::Left || e->KeyCode == Keys::A) && juego->direccion_mayumi() == Direccion::Izquierda)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Ninguna);
+		}
+
+		if ((e->KeyCode == Keys::Right || e->KeyCode == Keys::D) && juego->direccion_mayumi() == Direccion::Derecha)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Ninguna);
+		}
+
+		if ((e->KeyCode == Keys::Up || e->KeyCode == Keys::W) && juego->direccion_mayumi() == Direccion::Arriba)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Ninguna);
+		}
+
+		if ((e->KeyCode == Keys::Down || e->KeyCode == Keys::S) && juego->direccion_mayumi() == Direccion::Abajo)
+		{
+			juego->cambiar_direccion_mayumi(Direccion::Ninguna);
+		}
+	}
+	private: System::Void Form_Escenario_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) 
+	{
+		juego->dibujar(e->Graphics);
+	}
+};
 }

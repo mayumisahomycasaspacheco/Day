@@ -24,21 +24,25 @@ public:
 	void cambiar_direccion(Direccion nueva_direccion);
 
 	Direccion direccion_actual();
+	Rectangle area_captura();
 };
 
 Mayumi::Mayumi(int ancho_ventana, int alto_ventana, Bitmap^ sprite_mayumi)
 {
 	this->sprite_mayumi = sprite_mayumi;
-	escala = 1;
-	ancho = sprite_mayumi->Width / 4;
+	escala = 3;
+	ancho = sprite_mayumi->Width / 3;
 	alto = sprite_mayumi->Height / 4;
-	velocidad = 8;
+	velocidad = 6;
 	fila = 0;
 	columna = 0;
 	contador = 0;
 	dx = 0;
 	dy = 0;
 	direccion = Direccion::Ninguna;
+
+	x = 60;
+	y = alto_ventana / 2 - (alto * escala) / 2;
 }
 
 Mayumi::~Mayumi()
@@ -50,6 +54,9 @@ void Mayumi::dibujar(Graphics^ graphics)
 {
 	Rectangle origen = Rectangle(columna * ancho, fila * alto, ancho, alto);
 	Rectangle destino = Rectangle(x, y, ancho * escala, alto * escala);
+
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
 
 	graphics->DrawImage(sprite_mayumi, destino, origen, GraphicsUnit::Pixel);
 }
@@ -98,12 +105,22 @@ void Mayumi::mover(int ancho_ventana, int alto_ventana)
 	x = x + dx;
 	y = y + dy;
 
+	if (x < 0)
+	{
+		x = 0;
+	}
+
 	if (x + ancho * escala > ancho_ventana)
 	{
 		x = ancho_ventana - ancho * escala;
 	}
 
-	if (y + alto * escala > ancho_ventana)
+	if (y < 0)
+	{
+		y = 0;
+	}
+
+	if (y + alto * escala > alto_ventana)
 	{
 		y = alto_ventana - alto * escala;
 	}
@@ -112,12 +129,12 @@ void Mayumi::mover(int ancho_ventana, int alto_ventana)
 	{
 		contador = contador + 1;
 
-		if (contador >= 4)
+		if (contador >= 5)
 		{
 			contador = 0;
 			columna = columna + 1;
 
-			if (columna > 3)
+			if (columna > 2)
 			{
 				columna = 0;
 			}
@@ -134,4 +151,12 @@ void Mayumi::mover(int ancho_ventana, int alto_ventana)
 Direccion Mayumi::direccion_actual()
 {
 	return direccion;
+}
+
+Rectangle Mayumi::area_captura()
+{
+	int margen_x = (ancho * escala) / 5;
+	int margen_y = (alto * escala) / 4;
+
+	return Rectangle(x + margen_x, y + margen_y, ancho * escala - margen_x * 2, alto * escala - margen_y);
 }
