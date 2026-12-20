@@ -138,6 +138,9 @@
     <ClInclude Include="Form_Escenario.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="Form_Menu.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Mayumi.h" />
   </ItemGroup>
   <ItemGroup>
@@ -149,10 +152,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Form_Escenario.cpp" />
+    <ClCompile Include="Form_Menu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Form_Escenario.resx">
       <DependentUpon>Form_Escenario.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form_Menu.resx">
+      <DependentUpon>Form_Menu.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
