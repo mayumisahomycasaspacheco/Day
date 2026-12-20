@@ -51,7 +51,7 @@ Controladora2::Controladora2(int ancho_ventana, int alto_ventana)
 
 	fuente_papel = gcnew System::Drawing::Font("Segoe Script", 30, FontStyle::Bold);
 	fuente_aviso = gcnew System::Drawing::Font("Consolas", 14, FontStyle::Bold);
-	texto_final = "Te amo tres millones";
+	texto_final = "I love you three million";
 
 	fase = 0;
 	contador = 0;
@@ -114,7 +114,7 @@ void Controladora2::mover()
 
 bool Controladora2::termino()
 {
-	return false == 4;
+	return fase == 4;
 }
 
 void Controladora2::dibujar(Graphics^ graphics)
@@ -165,4 +165,45 @@ void Controladora2::dibujar_papel(Graphics^ graphics)
 	graphics->DrawRectangle(borde, papel);
 
 	delete sombra;
+	delete hoja;
+	delete borde;
+
+	if (fase < 3)
+	{
+		return;
+	}
+
+	int letras = texto_final->Length;
+
+	if (fase == 3)
+	{
+		letras = contador / 4;
+	}
+
+	SizeF medida = graphics->MeasureString(texto_final, fuente_papel);
+	float texto_x = centro_x - medida.Width / 2;
+	float texto_y = centro_y - medida.Height / 2 - 15;
+
+	SolidBrush^ tinta = gcnew SolidBrush(Color::FromArgb(70, 55, 100));
+	graphics->DrawString(texto_final->Substring(0, letras), fuente_papel, tinta, texto_x, texto_y);
+	delete tinta;
+
+	if (fase == 4)
+	{
+		int ancho_c = sprite_corazon->Width / 2;
+		int alto_c = sprite_corazon->Height;
+		int flota = (int)(4.0 * Math::Sin(contador * 0.15));
+		Rectangle origen = Rectangle(0, 0, ancho_c, alto_c);
+		Rectangle destino = Rectangle(centro_x - ancho_c * 4 / 2, centro_y + 55 + flota, ancho_c * 4, alto_c * 4);
+		graphics->DrawImage(sprite_corazon, destino, origen, GraphicsUnit::Pixel);
+
+		if (contador > 30)
+		{
+			SolidBrush^ texto_aviso = gcnew SolidBrush(Color::White);
+			String^ aviso = "Press Enter to go back to the menu";
+			SizeF medida_aviso = graphics->MeasureString(aviso, fuente_aviso);
+			graphics->DrawString(aviso, fuente_aviso, texto_aviso, centro_x - medida_aviso.Width / 2, (float)(alto_ventana - 60));
+			delete texto_aviso;
+		}
+	}
 }

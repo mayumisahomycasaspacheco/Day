@@ -1,5 +1,6 @@
 #pragma once
 #include "Controladora.h"
+#include "Form_Final.h"
 
 namespace Day {
 
@@ -104,7 +105,11 @@ namespace Day {
 			this->Invalidate();
 			this->Update();
 
-			MessageBox::Show("Entregaste todo tu amor");
+			timer2->Stop();
+
+			Form_Final^ form_final = gcnew Form_Final();
+			form_final->ShowDialog();
+
 			this->Close();
 			return;
 		}
@@ -169,7 +174,7 @@ private: System::Void timer2_Tick(System::Object^ sender, System::EventArgs^ e)
 		timer2->Stop();
 		this->Invalidate();
 		this->Update();
-		MessageBox::Show("Se acabo el tiempo... la carta no llegó.");
+		MessageBox::Show("Time has run out... the letter didn't arrive.");
 		this->Close();
 	}
 }

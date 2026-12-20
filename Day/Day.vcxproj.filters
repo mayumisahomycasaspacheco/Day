@@ -45,12 +45,18 @@
     <ClInclude Include="Controladora2.h">
       <Filter>Archivos de origen</Filter>
     </ClInclude>
+    <ClInclude Include="Form_Final.h">
+      <Filter>Archivos de origen</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Form_Escenario.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
     <ClCompile Include="Form_Menu.cpp">
+      <Filter>Archivos de origen</Filter>
+    </ClCompile>
+    <ClCompile Include="Form_Final.cpp">
       <Filter>Archivos de origen</Filter>
     </ClCompile>
   </ItemGroup>

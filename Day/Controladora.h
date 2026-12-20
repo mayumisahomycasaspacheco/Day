@@ -59,7 +59,7 @@ Controladora::Controladora(int ancho_ventana, int alto_ventana)
 	total_corazones = 10;
 	llevando = 0;
 	entregados = 0;
-	tiempo = 45;
+	tiempo = 20;
 
 	crear_corazones();
 }
@@ -145,16 +145,16 @@ void Controladora::dibujar_interfaz(Graphics^ graphics)
 
 	graphics->FillRectangle(panel, 10, 10, 300, 70);
 
-	graphics->DrawString(String::Format("Tiempo: {0}", tiempo), fuente, sombra, 22.0f, 17.0f);
-	graphics->DrawString(String::Format("Tiempo: {0}", tiempo), fuente, texto_tiempo, 20.0f, 15.0f);
+	graphics->DrawString(String::Format("Time: {0}", tiempo), fuente, sombra, 22.0f, 17.0f);
+	graphics->DrawString(String::Format("Time: {0}", tiempo), fuente, texto_tiempo, 20.0f, 15.0f);
 
-	graphics->DrawString(String::Format("Corazones: {0}/{1}", entregados, total_corazones), fuente, sombra, 22.0f, 47.0f);
-	graphics->DrawString(String::Format("Corazones: {0}/{1}", entregados, total_corazones), fuente, texto, 20.0f, 45.0f);
+	graphics->DrawString(String::Format("Heart: {0}/{1}", entregados, total_corazones), fuente, sombra, 22.0f, 47.0f);
+	graphics->DrawString(String::Format("Heart: {0}/{1}", entregados, total_corazones), fuente, texto, 20.0f, 45.0f);
 
 	if (llevando > 0)
 	{
-		graphics->DrawString(String::Format("Llevas {0}: Ve al buzon", llevando), fuente, sombra, 22.0f, 87.0f);
-		graphics->DrawString(String::Format("LLevas {0}: Ve al buzon", llevando), fuente, texto, 20.0f, 85.0f);
+		graphics->DrawString(String::Format("Carry {0}: Go to the mailbox", llevando), fuente, sombra, 22.0f, 87.0f);
+		graphics->DrawString(String::Format("Carry {0}: Go to the mailbox", llevando), fuente, texto, 20.0f, 85.0f);
 	}
 
 	delete panel;
