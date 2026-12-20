@@ -66,3 +66,103 @@ Controladora2::~Controladora2()
 	delete fuente_papel;
 	delete fuente_aviso;
 }
+
+void Controladora2::mover()
+{
+	contador = contador + 1;
+
+	if (fase == 0)
+	{
+		carta->mover();
+
+		if (carta->area_colision().IntersectsWith(ruben->area_recepcion()))
+		{
+			carta_activa = false;
+			ruben->cambiar_estado(2);
+			fase = 1;
+			contador = 0;
+		}
+	}
+
+	else if (fase == 1)
+	{
+		if (contador >= 40)
+		{
+			fase = 2;
+			contador = 0;
+		}
+	}
+
+	else if (fase == 2)
+	{
+		if (contador >= 15)
+		{
+			fase = 3;
+			contador = 0;
+		}
+	}
+
+	else if (fase == 3)
+	{
+		if (contador / 4 >= texto_final->Length)
+		{
+			fase = 4;
+			contador = 0;
+		}
+	}
+}
+
+bool Controladora2::termino()
+{
+	return false == 4;
+}
+
+void Controladora2::dibujar(Graphics^ graphics)
+{
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+
+	ruben->dibujar_sprite_ruben(graphics);
+
+	if (carta_activa)
+	{
+		carta->dibujar_sprite_carta(graphics);
+	}
+
+	if (fase >= 2)
+	{
+		dibujar_papel(graphics);
+	}
+}
+
+void Controladora2::dibujar_papel(Graphics^ graphics)
+{
+	int opacidad = 120;
+	double factor = 1.0;
+
+	if (fase == 2)
+	{
+		opacidad = contador * 8;
+		factor = contador / 15.0;
+	}
+
+	SolidBrush^ oscuro = gcnew SolidBrush(Color::FromArgb(opacidad, 5, 8, 25));
+	graphics->FillRectangle(oscuro, 0, 0, ancho_ventana, alto_ventana);
+	delete oscuro;
+
+	int ancho_papel = (int)(560 * factor);
+	int alto_papel = (int)(300 * factor);
+	int centro_x = ancho_ventana / 2;
+	int centro_y = alto_ventana / 2 - 30;
+	Rectangle papel = Rectangle(centro_x - ancho_papel / 2, centro_y - alto_papel / 2, ancho_papel, alto_papel);
+
+	SolidBrush^ sombra = gcnew SolidBrush(Color::FromArgb(90, 0, 0, 0));
+	SolidBrush^ hoja = gcnew SolidBrush(Color::FromArgb(222, 210, 186));
+	Pen^ borde = gcnew Pen(Color::FromArgb(222, 210, 186), 3);
+
+	graphics->FillRectangle(sombra, papel.X + 8, papel.Y + 8, papel.Width, papel.Height);
+	graphics->FillRectangle(hoja, papel);
+	graphics->DrawRectangle(borde, papel);
+
+	delete sombra;
+}
