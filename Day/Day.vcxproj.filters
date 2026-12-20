@@ -36,6 +36,12 @@
     <ClInclude Include="Form_Menu.h">
       <Filter>Archivos de origen</Filter>
     </ClInclude>
+    <ClInclude Include="Ruben.h">
+      <Filter>Archivos de origen</Filter>
+    </ClInclude>
+    <ClInclude Include="Carta.h">
+      <Filter>Archivos de origen</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Form_Escenario.cpp">
