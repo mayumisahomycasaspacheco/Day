@@ -42,6 +42,9 @@
     <ClInclude Include="Carta.h">
       <Filter>Archivos de origen</Filter>
     </ClInclude>
+    <ClInclude Include="Controladora2.h">
+      <Filter>Archivos de origen</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Form_Escenario.cpp">

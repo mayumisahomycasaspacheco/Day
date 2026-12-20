@@ -134,6 +134,7 @@
     <ClInclude Include="Buzon.h" />
     <ClInclude Include="Carta.h" />
     <ClInclude Include="Controladora.h" />
+    <ClInclude Include="Controladora2.h" />
     <ClInclude Include="Corazon.h" />
     <ClInclude Include="Direccion.h" />
     <ClInclude Include="Form_Escenario.h">

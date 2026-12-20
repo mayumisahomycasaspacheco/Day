@@ -4,12 +4,13 @@ using namespace System::Drawing;
 
 ref class Ruben
 {
+private:
 	int x, y;
 	int ancho, alto;
 	Bitmap^ sprite_ruben;
 	int escala;
 	int columna;
-
+public:
 	Ruben(int x, int y, Bitmap^ sprite_ruben);
 	~Ruben();
 
